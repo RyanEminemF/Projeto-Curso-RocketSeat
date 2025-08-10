@@ -18,7 +18,7 @@
 
 .light {
    --text-color: black;
-   --bg-url: url(assets/assets/bg-mobile-light.jpg);
+   --bg-url: url(assets/Design\ Gráfico\ Inspiração.jpeg);
    --stroke-color: rgba(0, 0, 0, 0.5);
    --surface-color: rgba(0, 0, 0, 0.1);
    --test-color: rgba(0, 0, 0, 0.5);
@@ -29,17 +29,20 @@
 
 body {
 
-   /* instruçao para colocar o fundo como uma imagem
-    background-image:url(./assets/assets/bg-mobile.jpg) ;
-    instruçao pra nao repitir a imagiem
-    background-repeat: no-repeat;
-    instruçao pra centralizar a imagem
-    background-position: top center ; 
-    completa toda tela vizivel
-    background-size: cover; }
-    background: color imagem  repeat position/size*/ 
+   
+    background-image: var(--bg-url) ;
     
-    background: var(--bg-url) no-repeat top center/cover; }
+    background-repeat: no-repeat;
+    
+    background-position: top center ; 
+    
+    background-size: cover; 
+   
+
+    
+    /*background: var(--bg-url) no-repeat top center/cover;*/
+   height: 100%; }
+   
     
 
     body * {
@@ -47,36 +50,47 @@ body {
       color: var(--text-color)
     }
 
-   
+   html, body {
+  height: 100%; 
+  min-height: 100vh;
+}
 
 #foto {
-   border: 1px ;
-   width: 360px;
+  
+   width: 100%; max-width: 588px;
    margin: 56px auto 0px;
    padding: 0 24px;
 }
 
 #perfil {
+   max-width: 588px;
    text-align: center;
    padding: 24px;
-}
+  border-radius: 50%;}
+  
 #perfil img {
-   width: 112px;
+   width: 240px;
    display:block;
    margin: auto;
+   object-fit: cover;
+   max-width: 100%;
+ 
+
 }
+
 
 #perfil p {
       font-weight: 500;
       line-height: 24px;
-      margin-top: 8px;
+      margin-top: 0px;
+      padding: 0px 0px 24px 0px;
 }
 
 #switch {
    
    position: relative;
    width: 64px;
-   margin: 4px auto;
+   margin: 8px auto;
 }
 
 #switch button{ 
@@ -93,8 +107,12 @@ body {
    left: 0;
    z-index: 1;
    transform: translateY(-50%);
+   animation: too 0.3s;
 
 }   
+#switch button:hover {
+   outline: 8px solid var(--icones);
+}
 #switch span {
    display: block;
    width: 64px;
@@ -108,9 +126,7 @@ body {
 }
 
 .light #switch button {
-   right: 0;
-   left: initial;
-
+  animation: slide-in 0.3s forwards; 
 }
 
 ul{
@@ -160,7 +176,7 @@ ul li a:hover {
       transition: background 0.2s;
 }
    
-#icones a :hover {
+#icones a:hover {
    background-color: var(--icones);
    border-radius: 50%;
    display: flex;
@@ -170,7 +186,30 @@ ul li a:hover {
   
   
 }
-footer {
-   padding: 24px;
 
+
+@media (min-width: 720px) {
+   :root { --bg-url: url(assets/assets/bg-desktop.jpg);
+   }
+   .light {
+      --bg-url: url(assets/Design\ Gráfico\ Inspiração.jpeg) ;
+   }
+
+}
+
+@keyframes slide-in {
+   from{
+      left: 0,;
+   }
+   to {
+      left: 50%;
+   }
+}
+@keyframes too{
+   from {
+      left: 50%;
+   }
+   to {
+      left: 0;
+   }
 }

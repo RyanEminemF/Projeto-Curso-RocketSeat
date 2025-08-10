@@ -4,9 +4,9 @@ function togglemode() {
 
     const img = document.querySelector("#perfil img")
     if (html.classList.contains ("light")) {
-        img.setAttribute ("src", "./assets/assets/avatar-light.png")
+        img.setAttribute ("src", "assets/Design_sem_nome__3_-removebg-preview.png")
     } else {
-            img.setAttribute ("src", "./assets/assets/avatar.png")
+            img.setAttribute ("src", "assets/assets/Design_sem_nome__2_-removebg-preview.png")
         }
     
 }
